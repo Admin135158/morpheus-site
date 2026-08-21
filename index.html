@@ -3,35 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Morpheus Innovations – Sovereign AI</title>
+    <title>Morpheus Innovations – Sovereign AI Infrastructure</title>
+    <meta name="description" content="Morpheus Innovations provides sovereign AI infrastructure: multi-agent swarms, offline intelligence, and tamper-evident memory systems.">
     <style>
-        body { font-family: Arial, sans-serif; background: #0a0a0f; color: #eee; text-align: center; padding: 4rem 2rem; }
-        h1 { font-size: 3rem; color: #9b8cf0; }
-        p { font-size: 1.2rem; line-height: 1.6; max-width: 700px; margin: 1rem auto; }
-        a { color: #9b8cf0; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .badge { display: inline-block; background: #1a1a2e; padding: 0.5rem 1.5rem; border-radius: 2rem; margin: 1rem; }
-        .footer { margin-top: 4rem; font-size: 0.8rem; color: #666; }
-        input, textarea { width: 80%; max-width: 400px; padding: 0.8rem; margin: 0.5rem 0; border: none; border-radius: 0.5rem; background: #1a1a2e; color: #eee; }
-        button { background: #9b8cf0; color: #0a0a0f; padding: 0.8rem 2rem; border: none; border-radius: 2rem; font-weight: bold; cursor: pointer; }
-        button:hover { background: #b09aff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0a0a0f; color: #eee; text-align: center; padding: 4rem 2rem; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        h1 { font-size: 4rem; font-weight: 800; background: linear-gradient(135deg, #9b8cf0, #6c5ce7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+        .subtitle { font-size: 1.5rem; color: #a0a0b0; margin-bottom: 1rem; font-weight: 300; }
+        .tagline { font-size: 1.2rem; color: #888; max-width: 700px; margin: 0 auto 2rem; line-height: 1.6; }
+        .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1.5rem 0; }
+        .badge { background: #1a1a2e; padding: 0.5rem 1.5rem; border-radius: 2rem; font-size: 0.85rem; color: #9b8cf0; border: 1px solid #2a2a4e; }
+        .badge.gold { border-color: #f0c040; color: #f0c040; }
+        .badge.green { border-color: #40c040; color: #40c040; }
+        .products { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin: 2rem 0; }
+        .product-card { background: #12121a; border: 1px solid #2a2a3e; border-radius: 1rem; padding: 1.5rem 2rem; max-width: 220px; transition: border-color 0.3s; }
+        .product-card:hover { border-color: #9b8cf0; }
+        .product-card h3 { color: #9b8cf0; margin-bottom: 0.5rem; }
+        .product-card p { font-size: 0.85rem; color: #888; }
+        .cta { margin: 2rem 0; }
+        .cta a { background: #9b8cf0; color: #0a0a0f; padding: 0.8rem 2.5rem; border-radius: 2rem; text-decoration: none; font-weight: 600; transition: background 0.3s; }
+        .cta a:hover { background: #b09aff; }
+        .footer { margin-top: 3rem; font-size: 0.8rem; color: #555; border-top: 1px solid #1a1a2e; padding-top: 2rem; width: 100%; max-width: 600px; }
+        .footer a { color: #6c5ce7; text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+        .osf-badge { display: inline-block; background: #1a1a2e; padding: 0.3rem 1rem; border-radius: 1rem; font-size: 0.7rem; color: #888; margin-top: 0.5rem; }
+        @media (max-width: 600px) { h1 { font-size: 2.5rem; } .products { flex-direction: column; align-items: center; } .product-card { max-width: 100%; } }
     </style>
 </head>
 <body>
     <h1>⚡ Morpheus Innovations</h1>
-    <p><strong>Sovereign AI Infrastructure</strong></p>
-    <p>Multi‑Agent Swarms · Offline Intelligence · Tamper‑Evident Memory · Enterprise‑Grade Security</p>
-    <div class="badge">🔐 Trade Secret · Proprietary</div>
-    <p>For licensing inquiries, use the form below:</p>
-
-    <!-- Contact Form (using Formspree – free, 50 submissions/month) -->
-    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="email" name="_replyto" placeholder="Your Email" required>
-        <textarea name="message" placeholder="Your message..." rows="4" required></textarea>
-        <button type="submit">Send</button>
-    </form>
-
-    <div class="footer">© 2026 Morpheus Innovations & Technologies Holdings LLC</div>
+    <p class="subtitle">Sovereign AI Infrastructure</p>
+    <p class="tagline">
+        Multi‑Agent Swarms · Offline Intelligence · Tamper‑Evident Memory · Enterprise‑Grade Security
+    </p>
+    <div class="badges">
+        <span class="badge gold">🔐 Trade Secret · Proprietary</span>
+        <span class="badge green">📜 OSF Registered · Nov 2025</span>
+        <span class="badge">🧠 Google Cloud Innovator</span>
+        <span class="badge">⚡ NVIDIA Community</span>
+        <span class="badge">🛡️ GEAR Certified</span>
+    </div>
+    <div class="products">
+        <div class="product-card">
+            <h3>ProteusKernel</h3>
+            <p>Multi‑agent swarm engine with Truce Protocol &amp; Digital Bodyguard</p>
+        </div>
+        <div class="product-card">
+            <h3>ElMalo</h3>
+            <p>Offline intelligence engine – no APIs, no network, no keys</p>
+        </div>
+        <div class="product-card">
+            <h3>Zayden‑AI</h3>
+            <p>Federated multi‑model orchestrator (MIT open source)</p>
+        </div>
+    </div>
+    <div class="cta">
+        <a href="mailto:fernando@morpheusinnovationstech.cc">📧 Licensing Inquiries</a>
+    </div>
+    <div class="osf-badge">🔗 OSF Registration: The Fundamental Theory of Conscious Energy (Nov 18, 2025)</div>
+    <div class="footer">
+        &copy; 2026 Morpheus Innovations &amp; Technologies Holdings LLC &bull;
+        <a href="https://github.com/Admin135158">GitHub</a> &bull;
+        <a href="https://osf.io/a3bwg">OSF</a>
+    </div>
 </body>
 </html>
