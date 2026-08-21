@@ -12,6 +12,9 @@
         a:hover { text-decoration: underline; }
         .badge { display: inline-block; background: #1a1a2e; padding: 0.5rem 1.5rem; border-radius: 2rem; margin: 1rem; }
         .footer { margin-top: 4rem; font-size: 0.8rem; color: #666; }
+        input, textarea { width: 80%; max-width: 400px; padding: 0.8rem; margin: 0.5rem 0; border: none; border-radius: 0.5rem; background: #1a1a2e; color: #eee; }
+        button { background: #9b8cf0; color: #0a0a0f; padding: 0.8rem 2rem; border: none; border-radius: 2rem; font-weight: bold; cursor: pointer; }
+        button:hover { background: #b09aff; }
     </style>
 </head>
 <body>
@@ -19,8 +22,16 @@
     <p><strong>Sovereign AI Infrastructure</strong></p>
     <p>Multi‑Agent Swarms · Offline Intelligence · Tamper‑Evident Memory · Enterprise‑Grade Security</p>
     <div class="badge">🔐 Trade Secret · Proprietary</div>
-    <p>For licensing inquiries:<br>
-    <a href="mailto:fernando@morpheusinnovationstech.cc">fernando@morpheusinnovationstech.cc</a></p>
+    <p>For licensing inquiries, use the form below:</p>
+
+    <!-- Contact Form (using Formspree – free, 50 submissions/month) -->
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="_replyto" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your message..." rows="4" required></textarea>
+        <button type="submit">Send</button>
+    </form>
+
     <div class="footer">© 2026 Morpheus Innovations & Technologies Holdings LLC</div>
 </body>
 </html>
