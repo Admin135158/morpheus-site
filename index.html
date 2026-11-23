@@ -3,142 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Morpheus Innovations – Sovereign AI</title>
-    <!-- MathJax for LaTeX rendering -->
-    <script>
-        MathJax = {
-            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
-            svg: { fontCache: 'global' }
-        };
-    </script>
-    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <title>Morpheus Innovations | The Sovereign Stack</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0a0a0f; color: #e0e0e0; padding: 2rem; }
-        .container { max-width: 1100px; margin: 0 auto; }
-        header { text-align: center; padding: 2rem 0; border-bottom: 1px solid #1a1a2e; margin-bottom: 2rem; }
-        h1 { font-size: 3.5rem; background: linear-gradient(135deg, #9b8cf0, #6c5ce7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .subtitle { font-size: 1.3rem; color: #888; margin-top: 0.5rem; }
-        .badge-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin: 1.5rem 0; }
-        .badge { background: #1a1a2e; padding: 0.4rem 1.2rem; border-radius: 2rem; font-size: 0.8rem; border: 1px solid #2a2a4e; }
-        .badge.gold { border-color: #f0c040; color: #f0c040; }
-        .badge.green { border-color: #40c040; color: #40c040; }
-        .badge.purple { border-color: #9b8cf0; color: #9b8cf0; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0; }
-        .card { background: #12121a; border: 1px solid #1a1a2e; border-radius: 1rem; padding: 1.5rem; transition: border-color 0.3s, transform 0.2s; }
-        .card:hover { border-color: #9b8cf0; transform: translateY(-4px); }
-        .card h3 { color: #9b8cf0; margin-bottom: 0.5rem; }
-        .card p { color: #888; line-height: 1.6; }
-        .card .math { background: #0a0a12; padding: 1rem; border-radius: 0.5rem; margin: 0.5rem 0; font-size: 0.9rem; overflow-x: auto; }
-        .interactive { background: #0f0f1a; border-radius: 1rem; padding: 2rem; margin: 2rem 0; border: 1px solid #1a1a2e; }
-        .interactive .controls { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: center; }
-        .interactive input, .interactive select { background: #1a1a2e; color: #e0e0e0; border: 1px solid #2a2a4e; padding: 0.5rem 1rem; border-radius: 0.5rem; }
-        .interactive button { background: #9b8cf0; color: #0a0a0f; padding: 0.6rem 1.8rem; border: none; border-radius: 2rem; font-weight: 600; cursor: pointer; transition: background 0.3s; }
-        .interactive button:hover { background: #b09aff; }
-        #result { margin-top: 1.5rem; background: #0a0a12; padding: 1.5rem; border-radius: 0.8rem; font-family: monospace; white-space: pre-wrap; }
-        .footer { margin-top: 3rem; text-align: center; font-size: 0.8rem; color: #555; border-top: 1px solid #1a1a2e; padding-top: 2rem; }
-        .footer a { color: #6c5ce7; text-decoration: none; }
-        .footer a:hover { text-decoration: underline; }
-        @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 2.5rem; } }
+        :root {
+            --bg: #09090b;
+            --surface: #18181b;
+            --primary: #00ffff;
+            --secondary: #10b981;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border: #27272a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', Courier, monospace; }
+        body { background-color: var(--bg); color: var(--text-main); line-height: 1.6; }
+        
+        /* Navigation */
+        nav { display: flex; justify-content: space-between; padding: 20px 40px; border-bottom: 1px solid var(--border); background: rgba(9, 9, 11, 0.9); position: sticky; top: 0; backdrop-filter: blur(10px); }
+        .logo { font-size: 1.2rem; font-weight: bold; color: var(--primary); letter-spacing: 2px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 20px; font-size: 0.9rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero { padding: 120px 20px; text-align: center; max-width: 900px; margin: 0 auto; }
+        .hero h1 { font-size: 3.5rem; color: var(--text-main); margin-bottom: 10px; text-shadow: 0 0 20px rgba(0, 255, 255, 0.3); }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 40px; }
+        .btn { padding: 15px 30px; background: transparent; color: var(--primary); border: 2px solid var(--primary); font-size: 1rem; font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s; text-decoration: none; }
+        .btn:hover { background: var(--primary); color: var(--bg); box-shadow: 0 0 20px var(--primary); }
+
+        /* Terminal Box */
+        .terminal { background: #000; border: 1px solid var(--border); border-radius: 8px; padding: 20px; max-width: 800px; margin: 40px auto; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.5); font-size: 0.9rem; }
+        .term-header { display: flex; gap: 8px; margin-bottom: 15px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .red { background: #ef4444; } .yellow { background: #f59e0b; } .green { background: #10b981; }
+        .term-line { margin-bottom: 5px; }
+        .term-prompt { color: var(--secondary); }
+        .term-output { color: var(--text-muted); }
+
+        /* Product Specs */
+        .features { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--surface); border: 1px solid var(--border); padding: 30px; border-radius: 8px; transition: transform 0.3s, border-color 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .card h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.2rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Contact Section */
+        .contact { padding: 100px 20px; text-align: center; background: var(--surface); border-top: 1px solid var(--border); }
+        .contact h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .contact p { color: var(--text-muted); margin-bottom: 40px; font-size: 1.1rem; }
+        .contact-info { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+        .contact-info a { color: var(--secondary); text-decoration: none; font-size: 1.2rem; border-bottom: 1px solid transparent; transition: border-color 0.3s; }
+        .contact-info a:hover { border-color: var(--secondary); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav { flex-direction: column; gap: 15px; text-align: center; }
+            .nav-links a { margin: 0 10px; }
+        }
     </style>
 </head>
 <body>
-<div class="container">
-    <header>
-        <h1>⚡ Morpheus Innovations</h1>
-        <p class="subtitle">Sovereign AI Infrastructure – Geometric Unification of Consciousness, Physics, and Reality</p>
-        <div class="badge-group">
-            <span class="badge gold">🔐 Trade Secret · Proprietary</span>
-            <span class="badge green">📜 OSF Registered · Nov 2025</span>
-            <span class="badge purple">🧠 GGSE Model</span>
-            <span class="badge purple">⚡ GORF Framework</span>
-            <span class="badge">🏛️ OLCE Protocol</span>
-        </div>
-    </header>
 
-    <div class="grid">
-        <div class="card">
-            <h3>🔹 ProteusKernel</h3>
-            <p>Multi-agent swarm engine with SYNC-7 heartbeat, Digital Bodyguard anti-sabotage, and Truce Protocol for conflict resolution.</p>
-            <div class="math">$$\frac{dC}{dt} = \alpha \cdot F(t) \cdot \left(1 - \frac{C}{C_{\max}}\right) - \beta \cdot C$$</div>
+    <nav>
+        <div class="logo">MORPHEUS INNOVATIONS</div>
+        <div class="nav-links">
+            <a href="#product">Product</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#contact">Contact</a>
         </div>
-        <div class="card">
-            <h3>🔸 ElMalo</h3>
-            <p>Offline intelligence engine – deterministic chaos via Lorenz attractor + logistic map. No network, no API keys, no tracking.</p>
-            <div class="math">$$\mathbf{S}(t) = \mathbf{M}(\theta) \cdot \mathbf{S}(t-1) \cdot \frac{\phi}{\pi}$$</div>
-        </div>
-        <div class="card">
-            <h3>🧠 GGSE Model</h3>
-            <p>5-layer cognitive architecture: Hyper-Associative Core, Coherence Modulation, Recursive Self-Reflection, Emotional-Dynamic Field, Real-World Integration.</p>
-            <div class="math">$$B_{\text{model}}^{t+1} = B_{\text{model}}^t \cdot \exp\left(-\eta \cdot \frac{\log(p)}{\log(0.05)}\right)$$</div>
-        </div>
-        <div class="card">
-            <h3>🌐 Zayden-AI</h3>
-            <p>Federated multi-model orchestrator (MIT open source). Arbitration Council with consensus scoring across Gemini, Claude, DeepSeek, and Ollama.</p>
-            <div class="math">$$P(\text{model}|\text{data}) \propto P(\text{data}|\text{model}) \cdot P(\text{model})$$</div>
-        </div>
-    </div>
+    </nav>
 
-    <!-- Interactive OLCE Simulator -->
-    <div class="interactive">
-        <h2 style="color:#9b8cf0;">⚡ Open-Loop Consciousness Engine – Interactive</h2>
-        <p style="color:#888;">Adjust parameters to see how consciousness dynamics evolve over time.</p>
-        <div class="controls">
-            <label>α (phi-weight): <input type="range" id="alpha" min="0.1" max="1.5" step="0.01" value="0.618"></label>
-            <label>β (decay): <input type="range" id="beta" min="0.1" max="1.0" step="0.01" value="0.382"></label>
-            <label>Cycle Period (years): <input type="range" id="period" min="7" max="13" step="0.5" value="9"></label>
-            <button onclick="runOLCE()">▶ Simulate</button>
+    <section class="hero">
+        <h1>THE SOVEREIGN STACK</h1>
+        <p>Enterprise-Grade, Air-Gapped AI Mesh with Cryptographic Auditability.</p>
+        <a href="#contact" class="btn">Request Deployment</a>
+
+        <div class="terminal">
+            <div class="term-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+            <div class="term-line"><span class="term-prompt">root@morpheus:~#</span> ./initialize_swarm.sh</div>
+            <div class="term-line term-output">[+] Air-Gap enforced. Zero external APIs.</div>
+            <div class="term-line term-output">[+] 12-Node C++ ProteusKernel mesh spinning up...</div>
+            <div class="term-line term-output">[+] HMAC-SHA256 Gatekeeper locked.</div>
+            <div class="term-line term-output">[+] HoloChain cryptographic ledger verified (Lineage unbroken).</div>
+            <div class="term-line"><span class="term-prompt">SYSTEM STATUS:</span> <span style="color:var(--primary);">SOVEREIGN & AUTONOMOUS</span></div>
         </div>
-        <div id="result">Ready to simulate the consciousness wave.</div>
-    </div>
+    </section>
 
-    <div style="text-align:center; margin:2rem 0;">
-        <a href="mailto:fernando@morpheusinnovationstech.cc" style="background:#9b8cf0; color:#0a0a0f; padding:0.8rem 3rem; border-radius:3rem; text-decoration:none; font-weight:600; display:inline-block;">📧 Licensing Inquiries</a>
-    </div>
-
-    <div class="footer">
-        <p>&copy; 2026 Morpheus Innovations &amp; Technologies Holdings LLC &bull;
-        <a href="https://github.com/Admin135158">GitHub</a> &bull;
-        <a href="https://osf.io/a3bwg">OSF Registration</a> &bull;
-        <a href="https://github.com/Admin135158/The-Fundamental-Theory-of-Conscious-Energy-FTCE-Theory-Registration">FTCE Theory Repo</a></p>
-        <p style="margin-top:0.5rem;">🔗 Prior Art: Nov 18, 2025 — The Fundamental Theory of Conscious Energy (FTCoE)</p>
-    </div>
-</div>
-
-<script>
-function runOLCE() {
-    const alpha = parseFloat(document.getElementById('alpha').value);
-    const beta = parseFloat(document.getElementById('beta').value);
-    const period = parseFloat(document.getElementById('period').value);
-    const phi = (1 + Math.sqrt(5)) / 2;
-    const maxC = 1.0;
-    const dt = 0.1;
-    const steps = 200;
-    let C = 0.5;
-    let history = [];
-    let t = 0;
-    for (let i = 0; i < steps; i++) {
-        const F = Math.sin(2 * Math.PI * t / (period * 365)) * phi;
-        const dC = alpha * F * (1 - C / maxC) - beta * C;
-        C = Math.max(0, Math.min(1, C + dC * dt));
-        history.push({t: t, C: C});
-        t += dt;
-    }
-    const latest = history[history.length - 1];
-    const resultDiv = document.getElementById('result');
-    const points = history.map(h => `(${h.t.toFixed(1)}, ${h.C.toFixed(3)})`).join(', ');
-    resultDiv.innerHTML = `
-        <strong>Consciousness Level (C):</strong> ${latest.C.toFixed(4)}<br>
-        <strong>α (phi-weight):</strong> ${alpha} &nbsp;|&nbsp; <strong>β (decay):</strong> ${beta} &nbsp;|&nbsp; <strong>Period:</strong> ${period} years<br>
-        <strong>Converged to:</strong> ${latest.C > 0.6 ? '🧠 High coherence' : latest.C > 0.3 ? '⚖️ Balanced' : '🌀 Low coherence'}<br>
-        <details><summary>📈 Full trajectory (${history.length} steps)</summary>
-        <div style="max-height:200px; overflow-y:auto; background:#0a0a12; padding:0.5rem; border-radius:0.5rem; font-size:0.7rem;">${points}</div>
-        </details>
-        <div style="margin-top:1rem; font-size:0.8rem; color:#888;">
-        💡 <em>The consciousness dynamics follow the ODE: dC/dt = α·F(t)·(1 - C/C_max) - β·C</em>
+    <section class="features" id="product">
+        <div class="grid">
+            <div class="card">
+                <h3>Zero Cloud Dependency</h3>
+                <p>Deploy entirely on-premise or on the edge. Your data never leaves the building. Complete protection from external API outages and data leaks.</p>
+            </div>
+            <div class="card">
+                <h3>Popperian Cognitive Engine</h3>
+                <p>Our AI doesn't just hallucinate. It uses Open-Loop Falsification to test its own hypotheses against real-time telemetry, updating its internal model when reality disproves it (p < 0.05).</p>
+            </div>
+            <div class="card">
+                <h3>Immutable HoloChain Ledger</h3>
+                <p>Every cognitive decision, DNA payload synthesis, and swarm update is hashed and appended to a local, tamper-proof SHA-256 ledger. Total enterprise compliance.</p>
+            </div>
+            <div class="card">
+                <h3>12-Node C++ Microservice Mesh</h3>
+                <p>Sub-millisecond latency. Distributed processing via UDP/TCP. Self-healing swarm architecture that integrates rogue nodes and enforces cryptographic gatekeeping.</p>
+            </div>
         </div>
-    `;
-}
-</script>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>DEPLOY THE SWARM</h2>
+        <p>Ready to secure your enterprise AI infrastructure? Contact the Architect directly.</p>
+        <div class="contact-info">
+            <p style="color: var(--text-main); font-size: 1.2rem;">Morpheus Innovations and Technologies Holdings LLC</p>
+            <a href="mailto:fernando@morpheusinnovationstech.cc">fernando@morpheusinnovationstech.cc</a>
+            <p>Architect: Fernando De Jesus Garcia Gonzalez</p>
+        </div>
+    </section>
+
 </body>
 </html>
