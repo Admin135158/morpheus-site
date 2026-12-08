@@ -3,146 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Morpheus Innovations | The Sovereign Stack</title>
+    <title>Zayden-AI Model Card | Morpheus Innovations</title>
     <style>
-        :root {
-            --bg: #09090b;
-            --surface: #18181b;
-            --primary: #00ffff;
-            --secondary: #10b981;
-            --text-main: #f4f4f5;
-            --text-muted: #a1a1aa;
-            --border: #27272a;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', Courier, monospace; }
-        body { background-color: var(--bg); color: var(--text-main); line-height: 1.6; }
-        
-        /* Navigation */
-        nav { display: flex; justify-content: space-between; padding: 20px 40px; border-bottom: 1px solid var(--border); background: rgba(9, 9, 11, 0.9); position: sticky; top: 0; backdrop-filter: blur(10px); }
-        .logo { font-size: 1.2rem; font-weight: bold; color: var(--primary); letter-spacing: 2px; }
-        .nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 20px; font-size: 0.9rem; transition: color 0.3s; }
-        .nav-links a:hover { color: var(--primary); }
-
-        /* Hero Section */
-        .hero { padding: 120px 20px; text-align: center; max-width: 900px; margin: 0 auto; }
-        .hero h1 { font-size: 3.5rem; color: var(--text-main); margin-bottom: 10px; text-shadow: 0 0 20px rgba(0, 255, 255, 0.3); }
-        .hero p { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 40px; }
-        .btn { padding: 15px 30px; background: transparent; color: var(--primary); border: 2px solid var(--primary); font-size: 1rem; font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s; text-decoration: none; }
-        .btn:hover { background: var(--primary); color: var(--bg); box-shadow: 0 0 20px var(--primary); }
-
-        /* Terminal Box */
-        .terminal { background: #000; border: 1px solid var(--border); border-radius: 8px; padding: 20px; max-width: 800px; margin: 40px auto; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.5); font-size: 0.9rem; }
-        .term-header { display: flex; gap: 8px; margin-bottom: 15px; }
-        .dot { width: 12px; height: 12px; border-radius: 50%; }
-        .red { background: #ef4444; } .yellow { background: #f59e0b; } .green { background: #10b981; }
-        .term-line { margin-bottom: 5px; }
-        .term-prompt { color: var(--secondary); }
-        .term-output { color: var(--text-muted); }
-
-        /* Product Specs */
-        .features { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .card { background: var(--surface); border: 1px solid var(--border); padding: 30px; border-radius: 8px; transition: transform 0.3s, border-color 0.3s; }
-        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
-        .card h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.2rem; }
-        .card p { color: var(--text-muted); font-size: 0.95rem; }
-
-        /* Contact Section */
-        .contact { padding: 100px 20px; text-align: center; background: var(--surface); border-top: 1px solid var(--border); }
-        .contact h2 { font-size: 2.5rem; margin-bottom: 20px; }
-        .contact p { color: var(--text-muted); margin-bottom: 40px; font-size: 1.1rem; }
-        .contact-info { display: flex; flex-direction: column; gap: 15px; align-items: center; }
-        .contact-info a { color: var(--secondary); text-decoration: none; font-size: 1.2rem; border-bottom: 1px solid transparent; transition: border-color 0.3s; }
-        .contact-info a:hover { border-color: var(--secondary); }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            nav { flex-direction: column; gap: 15px; text-align: center; }
-            .nav-links a { margin: 0 10px; }
-        }
+        body { font-family: monospace; background: #0a0a0a; color: #00ff00; padding: 2rem; line-height: 1.6; max-width: 800px; margin: auto; }
+        h1, h2 { color: #ffffff; border-bottom: 1px solid #333; padding-bottom: 5px; }
     </style>
 </head>
 <body>
-
-    <nav>
-        <div class="logo">MORPHEUS INNOVATIONS</div>
-        <div class="nav-links">
-            <a href="#product">Product</a>
-            <a href="#architecture">Architecture</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
-
-    <section class="hero">
-        <h1>THE SOVEREIGN STACK</h1>
-        <p>Enterprise-Grade, Air-Gapped AI Mesh with Cryptographic Auditability.</p>
-        <a href="#contact" class="btn">Request Deployment</a>
-
-        <div class="terminal">
-            <div class="term-header">
-                <div class="dot red"></div>
-                <div class="dot yellow"></div>
-                <div class="dot green"></div>
-            </div>
-            <div class="term-line"><span class="term-prompt">root@morpheus:~#</span> ./initialize_swarm.sh</div>
-            <div class="term-line term-output">[+] Air-Gap enforced. Zero external APIs.</div>
-            <div class="term-line term-output">[+] 12-Node C++ ProteusKernel mesh spinning up...</div>
-            <div class="term-line term-output">[+] HMAC-SHA256 Gatekeeper locked.</div>
-            <div class="term-line term-output">[+] HoloChain cryptographic ledger verified (Lineage unbroken).</div>
-            <div class="term-line"><span class="term-prompt">SYSTEM STATUS:</span> <span style="color:var(--primary);">SOVEREIGN & AUTONOMOUS</span></div>
-        </div>
-    </section>
-
-    <section class="features" id="product">
-        <div class="grid">
-            <div class="card">
-                <h3>Zero Cloud Dependency</h3>
-                <p>Deploy entirely on-premise or on the edge. Your data never leaves the building. Complete protection from external API outages and data leaks.</p>
-            </div>
-            <div class="card">
-                <h3>Popperian Cognitive Engine</h3>
-                <p>Our AI doesn't just hallucinate. It uses Open-Loop Falsification to test its own hypotheses against real-time telemetry, updating its internal model when reality disproves it (p < 0.05).</p>
-            </div>
-            <div class="card">
-                <h3>Immutable HoloChain Ledger</h3>
-                <p>Every cognitive decision, DNA payload synthesis, and swarm update is hashed and appended to a local, tamper-proof SHA-256 ledger. Total enterprise compliance.</p>
-            </div>
-            <div class="card">
-                <h3>12-Node C++ Microservice Mesh</h3>
-                <p>Sub-millisecond latency. Distributed processing via UDP/TCP. Self-healing swarm architecture that integrates rogue nodes and enforces cryptographic gatekeeping.</p>
-            </div>
-        </div>
-    </section>
-
-    
-    <section class="features" id="architecture" style="border-top: 1px solid var(--border);">
-        <div style="text-align: center; margin-bottom: 40px;">
-            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">PROOF OF WORK</h2>
-            <p style="color: var(--text-muted); font-size: 1.1rem;">Verified security research and open-source contributions.</p>
-        </div>
-        <div class="grid">
-            <div class="card">
-                <h3>Google VRP Researcher</h3>
-                <p>Active contributor to the Google Vulnerability Reward Program. Hardened C++ memory safety in <code>google/woff2</code> by eliminating raw <code>memcpy</code> operations in favor of bounds-checked <code>std::vector</code> insertions.</p>
-                <a href="https://github.com/google/woff2/pull/209" target="_blank" style="color: var(--primary); text-decoration: none; display: inline-block; margin-top: 15px; border-bottom: 1px solid var(--primary);">View PR #209 &rarr;</a>
-            </div>
-            <div class="card">
-                <h3>Morpheus Mesh Source</h3>
-                <p>Explore the C++ gossip protocols, the ElMalo entropy engine, and the cryptographic HoloChain implementation directly on GitHub.</p>
-                <a href="https://github.com/Admin135158" target="_blank" style="color: var(--primary); text-decoration: none; display: inline-block; margin-top: 15px; border-bottom: 1px solid var(--primary);">View GitHub Profile &rarr;</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="contact" id="contact">
-        <h2>DEPLOY THE SWARM</h2>
-        <p>Ready to secure your enterprise AI infrastructure? Contact the Architect directly.</p>
-        <div class="contact-info">
-            <p style="color: var(--text-main); font-size: 1.2rem;">Morpheus Innovations and Technologies Holdings LLC</p>
-            <a href="mailto:fernando@morpheusinnovationstech.cc">fernando@morpheusinnovationstech.cc</a>
-            <p>Architect: Fernando De Jesus Garcia Gonzalez</p>
-        </div>
-    </section>
-
+    <h1>Zayden-AI Model Card</h1>
+    <p><strong>Provider:</strong> Morpheus Innovations and Technologies Holdings LLC</p>
+    <p><strong>Version:</strong> v1.0.0</p>
+    <h2>Model Details</h2>
+    <p>Proprietary Transformer-based Neural Network. Deployed via GKE python-ai inference pods.</p>
+    <h2>Intended Use</h2>
+    <p>Real-time anomaly detection, predictive routing, and telemetry analysis for the cpp-swarm 12-Engine Mesh Core.</p>
+    <h2>Limitations</h2>
+    <p>Not intended for medical or legal diagnosis. Requires input sanitization via ProteusKernel.</p>
+    <h2>Safety</h2>
+    <p>No PII retention. Encrypted at rest and in transit. Does not facilitate injury, surveillance, or human rights violations.</p>
 </body>
 </html>
